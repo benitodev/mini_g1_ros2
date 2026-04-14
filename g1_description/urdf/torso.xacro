@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="torso" params="parent">
+
+    <!-- Joint that connect torso to parent -->
+    <joint name="torso_joint" type="fixed">
+      <parent link="${parent}" />
+      <child link="torso_link" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
+
+    <!-- Link of the torso -->
+    <link name="torso_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="/home/benito/ros2_ws/install/g1_description/share/g1_description/meshes/visual/torso_link.STL" />
+        </geometry>
+      </visual>
+
+      <collision>
+        <geometry>
+          <box size="0.3 0.2 0.5" />
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+      </collision>
+
+
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <mass value="8.0" />
+        <inertia
+          ixx="0.193"
+          ixy="0.0"
+          ixz="0.0"
+          iyy="0.227"
+          iyz="0.0"
+          izz="0.087" />
+      </inertial>
+    </link>
+
+  </xacro:macro>
+
+</robot>

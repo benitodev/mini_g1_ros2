@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<robot name="g1_upper" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Include modules -->
+  <xacro:include filename="$(find g1_description)/urdf/torso.xacro" />
+  <xacro:include filename="$(find g1_description)/urdf/left_arm.xacro" />
+  <xacro:include filename="$(find g1_description)/urdf/right_arm.xacro" />
+
+  <!-- Link base -->
+  <link name="base_link" />
+
+  <!-- Torso -->
+  <xacro:torso parent="base_link" />
+
+  <!-- Arms -->
+  <xacro:left_arm parent="torso_link" />
+  <xacro:right_arm parent="torso_link" />
+
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <joint name="left_shoulder_pitch_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+
+    <joint name="left_shoulder_roll_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+
+    <joint name="left_elbow_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+
+    <joint name="right_shoulder_pitch_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+
+    <joint name="right_shoulder_roll_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+
+    <joint name="right_elbow_joint">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+
+
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>$(find g1_control)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+</robot>
